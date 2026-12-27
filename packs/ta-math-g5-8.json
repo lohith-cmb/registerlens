@@ -1,0 +1,432 @@
+{
+  "pack_id": "ta-math-g5-8",
+  "title": "Tamil Grade 5-8 Arithmetic Word Problems",
+  "language_pair": "Centamil -> Koduntamil",
+  "dir": "ltr",
+  "lang": "ta",
+  "review_status": "pilot_ready",
+  "status_label": "Pilot-Ready",
+  "notes": "Centamil formal register stepped down to short formal clauses and everyday Koduntamil without revealing the final computation.",
+  "items": [
+    {
+      "item_id": "ta_01",
+      "concept": "two_step_subtract_then_divide",
+      "concept_label": "Two-step subtraction then equal division",
+      "stages": {
+        "high_register": "நூலகத்திற்கென வாங்கப்பட்ட 56 குறிப்பேடுகளில் 8 குறிப்பேடுகள் ஆசிரியர்களுக்காக ஒதுக்கப்பட்டு, எஞ்சியுள்ளவை 6 வகுப்புகளுக்குச் சமமாகப் பங்கிடப்படும்போது, ஒவ்வொரு வகுப்பும் பெறும் குறிப்பேடுகளின் எண்ணிக்கை யாது?",
+        "simplified_syntax": "நூலகத்திற்காக 56 குறிப்பேடுகள் வாங்கப்பட்டன. அவற்றில் 8 குறிப்பேடுகள் ஆசிரியர்களுக்காக ஒதுக்கப்பட்டன. எஞ்சியுள்ள குறிப்பேடுகள் 6 வகுப்புகளுக்குச் சமமாகப் பங்கிடப்படுகின்றன. ஒவ்வொரு வகுப்பிற்கும் எத்தனை குறிப்பேடுகள் கிடைக்கும்?",
+        "low_register": "மொத்தம் 56 நோட்டு வாங்குனாங்க. அதுல 8 நோட்டை டீச்சர்களுக்குத் தனியா எடுத்து வெச்சிட்டாங்க. மிச்சம் இருக்கிற நோட்டை 6 கிளாஸுக்குச் சமமா பிரிச்சுக் கொடுத்தா, ஒரு கிளாஸுக்கு எத்தனை நோட்டு கிடைக்கும்?"
+      },
+      "english_gloss": "Out of 56 notebooks bought, 8 are set aside for teachers, and the remaining ones are shared equally among 6 classes. How many notebooks does each class get?",
+      "hint_only_scaffold": "Step 1: Find how many notebooks remain after removing the 8 set aside. Step 2: Divide only that remaining number equally into 6 groups.",
+      "options": [
+        {
+          "id": "A",
+          "text": "8",
+          "is_correct": true,
+          "distractor_tag": "none",
+          "note": "(56 - 8) / 6 = 48 / 6 = 8."
+        },
+        {
+          "id": "B",
+          "text": "9",
+          "is_correct": false,
+          "distractor_tag": "arithmetic_slip",
+          "note": "56 / 6 rounded or slight division error."
+        },
+        {
+          "id": "C",
+          "text": "48",
+          "is_correct": false,
+          "distractor_tag": "syntax_load",
+          "note": "Stopped after first clause (56 - 8) without dividing by 6."
+        },
+        {
+          "id": "D",
+          "text": "10",
+          "is_correct": false,
+          "distractor_tag": "register_mismatch",
+          "note": "Misread 'ஒதுக்கப்பட்டு' (set aside) as added: (56 + 8) / 6 approx 10."
+        }
+      ]
+    },
+    {
+      "item_id": "ta_02",
+      "concept": "remaining_fraction_of_whole",
+      "concept_label": "Remaining fraction of a whole quantity",
+      "stages": {
+        "high_register": "40 லிட்டர் கொள்ளளவு கொண்ட நீர்த்தொட்டியிலுள்ள நீரில் ஐந்தில் இரண்டு பங்கு தோட்டத்திற்குப் பயன்படுத்தப்பட்ட பின்னர், தொட்டியில் மீதமுள்ள நீரின் அளவு எத்தனை லிட்டர்?",
+        "simplified_syntax": "ஒரு நீர்த்தொட்டியில் 40 லிட்டர் நீர் உள்ளது. அதில் ஐந்தில் இரண்டு (2/5) பங்கு தோட்டத்திற்குப் பயன்படுத்தப்பட்டது. இப்போது தொட்டியில் மீதமுள்ள நீர் எத்தனை லிட்டர்?",
+        "low_register": "டேங்க்ல 40 லிட்டர் தண்ணி இருக்கு. அதை 5 சம பங்கா பிரிச்சு, 2 பங்கு தண்ணியைத் தோட்டத்துக்கு ஊத்திட்டாங்க. இப்போ டேங்க்ல மிச்சம் எத்தனை லிட்டர் தண்ணி இருக்கும்?"
+      },
+      "english_gloss": "A tank holds 40 liters of water. Two-fifths (2/5) is used for the garden. How many liters of water remain in the tank?",
+      "hint_only_scaffold": "Split 40 liters into 5 equal parts to find 1 part. Count how many of those 5 parts are still left in the tank (not used).",
+      "options": [
+        {
+          "id": "A",
+          "text": "16 லிட்டர்",
+          "is_correct": false,
+          "distractor_tag": "syntax_load",
+          "note": "Computed the amount used (2/5 of 40 = 16) instead of remaining."
+        },
+        {
+          "id": "B",
+          "text": "24 லிட்டர்",
+          "is_correct": true,
+          "distractor_tag": "none",
+          "note": "Remaining fraction is 3/5 of 40 = 24 liters."
+        },
+        {
+          "id": "C",
+          "text": "8 லிட்டர்",
+          "is_correct": false,
+          "distractor_tag": "conceptual_gap",
+          "note": "Found only 1/5 of 40 = 8 liters."
+        },
+        {
+          "id": "D",
+          "text": "38 லிட்டர்",
+          "is_correct": false,
+          "distractor_tag": "register_mismatch",
+          "note": "Subtracted 2 directly from 40 instead of taking 2/5."
+        }
+      ]
+    },
+    {
+      "item_id": "ta_03",
+      "concept": "unit_rate_scaling",
+      "concept_label": "Unit rate (cost of k items from price of n)",
+      "stages": {
+        "high_register": "ஒரே விலையுடைய 4 எழுதுகோல்களின் மொத்த விலை ரூ.60 எனில், அதே வகையைச் சார்ந்த 7 எழுதுகோல்களைப் பெறுவதற்குச் செலுத்த வேண்டிய மொத்தத் தொகை எவ்வளவு?",
+        "simplified_syntax": "4 எழுதுகோல்களின் விலை ரூ.60. எல்லா எழுதுகோல்களும் ஒரே விலையுடையவை. அதேபோல் 7 எழுதுகோல்கள் வாங்க வேண்டும். அதற்கு மொத்தம் எவ்வளவு தொகை செலுத்த வேண்டும்?",
+        "low_register": "4 பேனா வாங்குனா 60 ரூபா ஆகுது. எல்லாப் பேனாவும் ஒரே விலைதான். அப்போ 7 பேனா வாங்குனா மொத்தம் எத்தனை ரூபா கொடுக்கணும்?"
+      },
+      "english_gloss": "If 4 identical pens cost Rs. 60 in total, how much must be paid to buy 7 of the same pens?",
+      "hint_only_scaffold": "First find the price of just 1 pen by dividing Rs. 60 by 4. Then multiply that single-pen price by 7.",
+      "options": [
+        {
+          "id": "A",
+          "text": "ரூ.15",
+          "is_correct": false,
+          "distractor_tag": "syntax_load",
+          "note": "Stopped after finding the unit price (60 / 4 = 15)."
+        },
+        {
+          "id": "B",
+          "text": "ரூ.90",
+          "is_correct": false,
+          "distractor_tag": "arithmetic_slip",
+          "note": "Multiplied 15 by 6 instead of 7."
+        },
+        {
+          "id": "C",
+          "text": "ரூ.105",
+          "is_correct": true,
+          "distractor_tag": "none",
+          "note": "(60 / 4) * 7 = 15 * 7 = 105."
+        },
+        {
+          "id": "D",
+          "text": "ரூ.63",
+          "is_correct": false,
+          "distractor_tag": "conceptual_gap",
+          "note": "Additive thinking: added 3 rupees for 3 extra pens (60 + 3)."
+        }
+      ]
+    },
+    {
+      "item_id": "ta_04",
+      "concept": "division_remainder_interpretation",
+      "concept_label": "Division with remainder interpretation",
+      "stages": {
+        "high_register": "தோட்டத்தில் பறிக்கப்பட்ட 53 மாம்பழங்களை ஒரு கூடைக்கு 6 பழங்கள் வீதம் அடுக்கும்போது, முழுமையாக நிரப்பப்பட்ட கூடைகள் போக எஞ்சியுள்ள மாம்பழங்களின் எண்ணிக்கை யாது?",
+        "simplified_syntax": "53 மாம்பழங்கள் பறிக்கப்பட்டன. ஒரு கூடையில் 6 பழங்கள் மட்டுமே அடுக்க முடியும். கூடைகளை முழுமையாக நிரப்பிய பிறகு, மீதமுள்ள மாம்பழங்கள் எத்தனை?",
+        "low_register": "53 மாம்பழம் இருக்கு. ஒரு கூடையில 6 பழமா எடுத்து வெச்சுக்கிட்டே போறாங்க. முழுசா நிரம்புன கூடைகள் போக, மிச்சம் தனியா எத்தனை பழம் மீதி இருக்கும்?"
+      },
+      "english_gloss": "53 mangoes are packed 6 to a basket. After filling as many complete baskets as possible, how many mangoes are left over?",
+      "hint_only_scaffold": "Count in multiples of 6 (6, 12, 18, ...) until you get as close to 53 as possible without going over. The question asks for the leftover count, not the number of baskets.",
+      "options": [
+        {
+          "id": "A",
+          "text": "8",
+          "is_correct": false,
+          "distractor_tag": "register_mismatch",
+          "note": "Reported the number of full baskets (quotient 8) instead of leftover (எஞ்சியுள்ள)."
+        },
+        {
+          "id": "B",
+          "text": "5",
+          "is_correct": true,
+          "distractor_tag": "none",
+          "note": "53 = 6 * 8 + 5, so 5 mangoes remain."
+        },
+        {
+          "id": "C",
+          "text": "9",
+          "is_correct": false,
+          "distractor_tag": "conceptual_gap",
+          "note": "Rounded up total baskets needed (9) instead of finding the remainder."
+        },
+        {
+          "id": "D",
+          "text": "3",
+          "is_correct": false,
+          "distractor_tag": "arithmetic_slip",
+          "note": "Confused 6 * 8 = 48 with 50, subtracting 53 - 50 = 3."
+        }
+      ]
+    },
+    {
+      "item_id": "ta_05",
+      "concept": "rectangle_perimeter",
+      "concept_label": "Perimeter of a rectangle from length and breadth",
+      "stages": {
+        "high_register": "12 மீட்டர் நீளமும் 8 மீட்டர் அகலமும் கொண்ட செவ்வக வடிவக் காய்கறித் தோட்டத்தைச் சுற்றி வேலி அமைக்கத் தேவைப்படும் கம்பியின் மொத்த நீளம் எவ்வளவு?",
+        "simplified_syntax": "ஒரு காய்கறித் தோட்டம் செவ்வக வடிவில் உள்ளது. அதன் நீளம் 12 மீட்டர். அகலம் 8 மீட்டர். தோட்டத்தின் நான்கு பக்கங்களையும் சுற்றி வேலி அமைக்க எத்தனை மீட்டர் கம்பி தேவை?",
+        "low_register": "ஒரு தோட்டம் நீளமா 12 மீட்டரும் அகலமா 8 மீட்டரும் இருக்கு. அந்தத் தோட்டத்தோட நாலு பக்கத்தையும் சுத்தி வேலி போட மொத்தம் எத்தனை மீட்டர் கம்பி வேணும்?"
+      },
+      "english_gloss": "A rectangular vegetable garden has length 12 meters and breadth 8 meters. What total length of wire is needed to fence all around it?",
+      "hint_only_scaffold": "Draw a rectangle with 4 sides: two sides of 12 m and two sides of 8 m. Add all four side lengths together.",
+      "options": [
+        {
+          "id": "A",
+          "text": "20 மீட்டர்",
+          "is_correct": false,
+          "distractor_tag": "conceptual_gap",
+          "note": "Added only two sides (12 + 8 = 20) instead of all four."
+        },
+        {
+          "id": "B",
+          "text": "40 மீட்டர்",
+          "is_correct": true,
+          "distractor_tag": "none",
+          "note": "2 * (12 + 8) = 40 meters."
+        },
+        {
+          "id": "C",
+          "text": "96 மீட்டர்",
+          "is_correct": false,
+          "distractor_tag": "register_mismatch",
+          "note": "Computed area (12 * 8 = 96) instead of perimeter (சுற்றி வேலி)."
+        },
+        {
+          "id": "D",
+          "text": "32 மீட்டர்",
+          "is_correct": false,
+          "distractor_tag": "arithmetic_slip",
+          "note": "Added 12 + 12 + 8 = 32, omitting one breadth."
+        }
+      ]
+    },
+    {
+      "item_id": "ta_06",
+      "concept": "ratio_proportional_scaling",
+      "concept_label": "Ratio / proportional scaling in a recipe",
+      "stages": {
+        "high_register": "பானம் தயாரிப்பதற்குப் பழச்சாறும் நீரும் 2:3 என்ற விகிதத்தில் கலக்கப்பட வேண்டும் எனில், 6 கோப்பை பழச்சாறுடன் சேர்க்கப்பட வேண்டிய நீரின் அளவு எத்தனை கோப்பைகள்?",
+        "simplified_syntax": "ஒரு பானம் தயாரிக்க 2 கோப்பை பழச்சாற்றுக்கு 3 கோப்பை நீர் சேர்க்க வேண்டும். இப்போது 6 கோப்பை பழச்சாறு பயன்படுத்தப்படுகிறது. அதனுடன் எத்தனை கோப்பை நீர் சேர்க்க வேண்டும்?",
+        "low_register": "ஜூஸ் போடும்போது 2 கப் பழச்சாறு ஊத்துனா 3 கப் தண்ணி ஊத்தணும். இப்போ 6 கப் பழச்சாறு ஊத்துனா, அதுல எத்தனை கப் தண்ணி சேர்க்கணும்?"
+      },
+      "english_gloss": "To make a drink, fruit juice and water are mixed in the ratio 2:3. If 6 cups of fruit juice are used, how many cups of water should be added?",
+      "hint_only_scaffold": "Check how many times 2 cups fit into 6 cups. Use that same multiplier on the 3 cups of water.",
+      "options": [
+        {
+          "id": "A",
+          "text": "9 கோப்பைகள்",
+          "is_correct": true,
+          "distractor_tag": "none",
+          "note": "Scale factor is 6 / 2 = 3; water = 3 * 3 = 9 cups."
+        },
+        {
+          "id": "B",
+          "text": "7 கோப்பைகள்",
+          "is_correct": false,
+          "distractor_tag": "conceptual_gap",
+          "note": "Additive error: 2 + 4 = 6, so added 3 + 4 = 7."
+        },
+        {
+          "id": "C",
+          "text": "4 கோப்பைகள்",
+          "is_correct": false,
+          "distractor_tag": "syntax_load",
+          "note": "Reversed the ratio (6 * 2 / 3 = 4)."
+        },
+        {
+          "id": "D",
+          "text": "18 கோப்பைகள்",
+          "is_correct": false,
+          "distractor_tag": "register_mismatch",
+          "note": "Multiplied 6 * 3 = 18 without dividing by 2 first."
+        }
+      ]
+    },
+    {
+      "item_id": "ta_07",
+      "concept": "percentage_discount",
+      "concept_label": "Simple percentage discount on a price",
+      "stages": {
+        "high_register": "ரூ.200 எனக் குறிக்கப்பட்ட புத்தகப் பைக்கு 10% தள்ளுபடி வழங்கப்படும்போது, வாடிக்கையாளர் செலுத்த வேண்டிய இறுதி விற்பனை விலை எவ்வளவு?",
+        "simplified_syntax": "ஒரு புத்தகப் பையின் குறித்த விலை ரூ.200. அதற்கு 10% தள்ளுபடி தரப்படுகிறது. தள்ளுபடி கழித்த பிறகு, வாடிக்கையாளர் எவ்வளவு ரூபாய் செலுத்த வேண்டும்?",
+        "low_register": "ஒரு ஸ்கூல் பேக் விலை 200 ரூபா. கடைக்காரர் 100 ரூபாய்க்கு 10 ரூபா வீதம் விலை குறைச்சுக் கொடுக்கிறாரு. அப்போ அந்தப் பேக்கை வாங்க எத்தனை ரூபா கொடுக்கணும்?"
+      },
+      "english_gloss": "A school bag marked at Rs. 200 has a 10% discount. What is the final price the customer has to pay?",
+      "hint_only_scaffold": "First find 10% of Rs. 200 (10 rupees off for each 100 rupees). Then subtract that discount from Rs. 200.",
+      "options": [
+        {
+          "id": "A",
+          "text": "ரூ.20",
+          "is_correct": false,
+          "distractor_tag": "syntax_load",
+          "note": "Calculated only the discount amount (Rs. 20) instead of the final price."
+        },
+        {
+          "id": "B",
+          "text": "ரூ.190",
+          "is_correct": false,
+          "distractor_tag": "conceptual_gap",
+          "note": "Subtracted 10 directly (200 - 10) instead of 10% of 200."
+        },
+        {
+          "id": "C",
+          "text": "ரூ.180",
+          "is_correct": true,
+          "distractor_tag": "none",
+          "note": "10% of 200 = 20; 200 - 20 = 180."
+        },
+        {
+          "id": "D",
+          "text": "ரூ.220",
+          "is_correct": false,
+          "distractor_tag": "register_mismatch",
+          "note": "Added the 10% instead of subtracting 'தள்ளுபடி' (discount)."
+        }
+      ]
+    },
+    {
+      "item_id": "ta_08",
+      "concept": "elapsed_time_hour_boundary",
+      "concept_label": "Elapsed time across an hour boundary",
+      "stages": {
+        "high_register": "காலை 9:45 மணிக்குப் புறப்பட்ட பேருந்து 50 நிமிடப் பயணத்திற்குப் பின்னர் இலக்கைச் சென்றடைந்தால், அது சென்றடைந்த நேரம் யாது?",
+        "simplified_syntax": "ஒரு பேருந்து காலை 9:45 மணிக்குப் புறப்பட்டது. பயணம் செய்ய 50 நிமிடங்கள் ஆனது. அந்தப் பேருந்து எத்தனை மணிக்கு ஊரைச் சென்றடைந்தது?",
+        "low_register": "ஒரு பஸ் காலையில 9:45-க்குக் கிளம்புச்சு. 50 நிமிஷம் ஓடி ஊருக்குப் போய்ச் சேர்ந்துச்சு. அப்போ மணி எத்தனை ஆயிருக்கும்?"
+      },
+      "english_gloss": "A bus departs at 9:45 AM and reaches its destination after a 50-minute trip. What time does it arrive?",
+      "hint_only_scaffold": "First count how many minutes it takes to reach 10:00 from 9:45. Then add the remaining minutes after 10:00.",
+      "options": [
+        {
+          "id": "A",
+          "text": "9:95",
+          "is_correct": false,
+          "distractor_tag": "conceptual_gap",
+          "note": "Added 45 + 50 = 95 without converting 60 minutes into 1 hour."
+        },
+        {
+          "id": "B",
+          "text": "10:35",
+          "is_correct": true,
+          "distractor_tag": "none",
+          "note": "9:45 + 15 min = 10:00; + 35 min = 10:35."
+        },
+        {
+          "id": "C",
+          "text": "10:25",
+          "is_correct": false,
+          "distractor_tag": "arithmetic_slip",
+          "note": "Subtracted 25 instead of 15 from 50 minutes."
+        },
+        {
+          "id": "D",
+          "text": "10:45",
+          "is_correct": false,
+          "distractor_tag": "orthographic_slip",
+          "note": "Treated 50 minutes as a full 1 hour."
+        }
+      ]
+    },
+    {
+      "item_id": "ta_09",
+      "concept": "multi_step_comparison",
+      "concept_label": "Multi-step comparison (twice as many minus Y)",
+      "stages": {
+        "high_register": "அருணிடம் உள்ள 14 கோலிகளை விட இரு மடங்கிலிருந்து 5 கோலிகள் குறைவாகக் கவிதாவிடம் இருப்பின், கவிதாவிடம் உள்ள கோலிகளின் எண்ணிக்கை யாது?",
+        "simplified_syntax": "அருணிடம் 14 கோலிகள் உள்ளன. அருணிடம் உள்ளதைப் போல இரு மடங்கு எண்ணிக்கையை எடுத்துக்கொள். அதிலிருந்து 5 கோலிகள் குறைவாகக் கவிதாவிடம் உள்ளன. கவிதாவிடம் எத்தனை கோலிகள் உள்ளன?",
+        "low_register": "அருண் கிட்ட 14 கோலி இருக்கு. அதை ரெண்டு மடங்கா ஆக்கி, அதுல 5 கோலியைக் குறைச்சா, அதுதான் கவிதா கிட்ட இருக்கிற கோலி. கவிதா கிட்ட எத்தனை கோலி இருக்கு?"
+      },
+      "english_gloss": "Arun has 14 marbles. Kavitha has 5 fewer than twice as many marbles as Arun. How many marbles does Kavitha have?",
+      "hint_only_scaffold": "Step 1: Double Arun's 14 marbles (multiply by 2). Step 2: Subtract 5 from that doubled amount.",
+      "options": [
+        {
+          "id": "A",
+          "text": "23",
+          "is_correct": true,
+          "distractor_tag": "none",
+          "note": "(14 * 2) - 5 = 28 - 5 = 23."
+        },
+        {
+          "id": "B",
+          "text": "18",
+          "is_correct": false,
+          "distractor_tag": "syntax_load",
+          "note": "Subtracted 5 first, then doubled: (14 - 5) * 2 = 18."
+        },
+        {
+          "id": "C",
+          "text": "33",
+          "is_correct": false,
+          "distractor_tag": "register_mismatch",
+          "note": "Added 5 instead of subtracting: (14 * 2) + 5 = 33."
+        },
+        {
+          "id": "D",
+          "text": "9",
+          "is_correct": false,
+          "distractor_tag": "conceptual_gap",
+          "note": "Ignored 'இரு மடங்கு' (twice) and computed 14 - 5 = 9."
+        }
+      ]
+    },
+    {
+      "item_id": "ta_10",
+      "concept": "simple_arithmetic_mean",
+      "concept_label": "Simple average (mean) of 4 quantities",
+      "stages": {
+        "high_register": "நான்கு மாணவர்கள் கணிதத் தேர்வில் முறையே 12, 16, 14 மற்றும் 18 மதிப்பெண்களைப் பெற்றிருப்பின், அவர்களின் சராசரி மதிப்பெண் யாது?",
+        "simplified_syntax": "நான்கு மாணவர்கள் கணிதத் தேர்வில் மதிப்பெண்கள் பெற்றனர். அவை 12, 16, 14, 18 ஆகும். இந்த நான்கு மதிப்பெண்களின் சராசரி எவ்வளவு?",
+        "low_register": "நாலு பசங்க கணக்குப் பரீட்சையில 12, 16, 14, 18 மார்க் எடுத்தாங்க. எல்லாத்தையும் கூட்டி நாலு பேருக்கும் சமமா பிரிச்சுப் பார்த்தா, ஒருத்தருக்குச் சராசரியா எத்தனை மார்க் வரும்?"
+      },
+      "english_gloss": "Four students scored 12, 16, 14, and 18 in a math test. What is their average (mean) score?",
+      "hint_only_scaffold": "Add all four scores together first to find the total. Then divide that total equally by 4 (the number of students).",
+      "options": [
+        {
+          "id": "A",
+          "text": "60",
+          "is_correct": false,
+          "distractor_tag": "register_mismatch",
+          "note": "Added all four numbers (60) without dividing by 4 (missed 'சராசரி')."
+        },
+        {
+          "id": "B",
+          "text": "15",
+          "is_correct": true,
+          "distractor_tag": "none",
+          "note": "(12 + 16 + 14 + 18) / 4 = 60 / 4 = 15."
+        },
+        {
+          "id": "C",
+          "text": "16",
+          "is_correct": false,
+          "distractor_tag": "arithmetic_slip",
+          "note": "Mis-summed total as 64 or picked a middle-looking number."
+        },
+        {
+          "id": "D",
+          "text": "14",
+          "is_correct": false,
+          "distractor_tag": "conceptual_gap",
+          "note": "Picked one of the listed scores without computing the mean."
+        }
+      ]
+    }
+  ]
+}

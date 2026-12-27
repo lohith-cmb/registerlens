@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RegisterLens Diagnostic Language Pack",
+  "type": "object",
+  "required": [
+    "pack_id",
+    "title",
+    "dir",
+    "items"
+  ],
+  "properties": {
+    "pack_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "language_pair": {
+      "type": "string"
+    },
+    "dir": {
+      "type": "string",
+      "enum": [
+        "ltr",
+        "rtl"
+      ]
+    },
+    "lang": {
+      "type": "string"
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "pilot_ready",
+        "draft_needs_review"
+      ]
+    },
+    "status_label": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "item_id",
+          "concept",
+          "stages",
+          "options",
+          "hint_only_scaffold"
+        ],
+        "properties": {
+          "item_id": {
+            "type": "string"
+          },
+          "concept": {
+            "type": "string"
+          },
+          "concept_label": {
+            "type": "string"
+          },
+          "english_gloss": {
+            "type": "string"
+          },
+          "hint_only_scaffold": {
+            "type": "string"
+          },
+          "stages": {
+            "type": "object",
+            "required": [
+              "high_register",
+              "simplified_syntax",
+              "low_register"
+            ],
+            "properties": {
+              "high_register": {
+                "type": "string",
+                "minLength": 5
+              },
+              "simplified_syntax": {
+                "type": "string",
+                "minLength": 5
+              },
+              "low_register": {
+                "type": "string",
+                "minLength": 5
+              }
+            }
+          },
+          "options": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "text",
+                "is_correct"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "is_correct": {
+                  "type": "boolean"
+                },
+                "distractor_tag": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "syntax_load",
+                    "register_mismatch",
+                    "orthographic_slip",
+                    "conceptual_gap",
+                    "arithmetic_slip"
+                  ]
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

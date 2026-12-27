@@ -1,0 +1,138 @@
+{
+  "pack_id": "en-aae-demo",
+  "title": "English Formal vs. AAE-Consistent Math Demo",
+  "language_pair": "Formal Academic English -> AAE-Consistent Register",
+  "dir": "ltr",
+  "lang": "en",
+  "review_status": "draft_needs_review",
+  "status_label": "Draft: needs native review",
+  "notes": "Demo pack for English-speaking judges contrasting nested formal textbook syntax against simplified clauses and AAE-consistent morphosyntax (e.g., 3rd-person singular zero marking as discussed in Terry et al., 2022 via Rhodes et al., 2024).",
+  "items": [
+    {
+      "item_id": "en_01",
+      "concept": "two_step_rate_and_remainder",
+      "concept_label": "Two-step multiplication and subtraction",
+      "stages": {
+        "high_register": "Having been allotted $45 for classroom supplies prior to purchasing 4 binders priced at $7 apiece, what monetary balance remains unexpended?",
+        "simplified_syntax": "A teacher starts with $45 for classroom supplies. The teacher buys 4 binders. Each binder costs $7. How much money is left over?",
+        "low_register": "Ms. Davis got $45 for class supplies. She buy 4 binders, and each binder cost $7. How much money she got left?"
+      },
+      "english_gloss": "Start with $45, buy 4 binders at $7 each, and find how much money remains.",
+      "hint_only_scaffold": "Step 1: Find the total cost of the 4 binders (4 groups of $7). Step 2: Subtract that binder cost from $45.",
+      "options": [
+        {
+          "id": "A",
+          "text": "$28",
+          "is_correct": false,
+          "distractor_tag": "syntax_load",
+          "note": "Computed the amount spent (4 * 7 = 28) instead of the amount remaining."
+        },
+        {
+          "id": "B",
+          "text": "$17",
+          "is_correct": true,
+          "distractor_tag": "none",
+          "note": "45 - (4 * 7) = 45 - 28 = $17."
+        },
+        {
+          "id": "C",
+          "text": "$34",
+          "is_correct": false,
+          "distractor_tag": "conceptual_gap",
+          "note": "Subtracted 4 + 7 = 11 from 45 instead of multiplying 4 * 7."
+        },
+        {
+          "id": "D",
+          "text": "$19",
+          "is_correct": false,
+          "distractor_tag": "arithmetic_slip",
+          "note": "Subtraction slip on 45 - 28."
+        }
+      ]
+    },
+    {
+      "item_id": "en_02",
+      "concept": "equal_groups_division_addition",
+      "concept_label": "Combining quantities before equal sharing",
+      "stages": {
+        "high_register": "Upon combining the 18 stickers originally possessed with an additional 14 stickers subsequently acquired, and distributing the aggregate equally among 8 peers, how many stickers does each recipient obtain?",
+        "simplified_syntax": "Marcus has 18 stickers. He gets 14 more stickers. He shares all of the stickers equally among 8 friends. How many stickers does each friend get?",
+        "low_register": "Marcus start with 18 stickers, then he get 14 more. He share all of them even between 8 friends. How many stickers each friend get?"
+      },
+      "english_gloss": "Combine 18 stickers and 14 more stickers, then share the total equally among 8 friends.",
+      "hint_only_scaffold": "Step 1: Add 18 and 14 together to get the full pile of stickers. Step 2: Split that total evenly across 8 friends.",
+      "options": [
+        {
+          "id": "A",
+          "text": "32",
+          "is_correct": false,
+          "distractor_tag": "syntax_load",
+          "note": "Stopped after combining 18 + 14 = 32 without dividing by 8."
+        },
+        {
+          "id": "B",
+          "text": "4",
+          "is_correct": true,
+          "distractor_tag": "none",
+          "note": "(18 + 14) / 8 = 32 / 8 = 4."
+        },
+        {
+          "id": "C",
+          "text": "3",
+          "is_correct": false,
+          "distractor_tag": "arithmetic_slip",
+          "note": "Division error on 32 / 8."
+        },
+        {
+          "id": "D",
+          "text": "24",
+          "is_correct": false,
+          "distractor_tag": "register_mismatch",
+          "note": "Subtracted 8 instead of dividing by 8 (32 - 8 = 24)."
+        }
+      ]
+    },
+    {
+      "item_id": "en_03",
+      "concept": "proportional_distance_rate",
+      "concept_label": "Proportional scaling (distance per lap)",
+      "stages": {
+        "high_register": "If an athlete traverses 3 laps totaling 1,200 meters at a uniform velocity, what cumulative distance is covered upon completing 5 equivalent laps?",
+        "simplified_syntax": "A runner completes 3 laps. Those 3 laps equal 1,200 meters in total. All laps are the same length. How many meters is 5 laps?",
+        "low_register": "Jordan run 3 laps around the track, and that come out to 1,200 meters total. Every lap the same length. How many meters Jordan cover in 5 laps?"
+      },
+      "english_gloss": "3 equal laps total 1,200 meters. Find the total distance for 5 laps.",
+      "hint_only_scaffold": "Divide 1,200 meters by 3 to find the length of 1 single lap. Then multiply that single-lap length by 5.",
+      "options": [
+        {
+          "id": "A",
+          "text": "400 meters",
+          "is_correct": false,
+          "distractor_tag": "syntax_load",
+          "note": "Found the distance of 1 lap (1200 / 3 = 400) and stopped."
+        },
+        {
+          "id": "B",
+          "text": "2,000 meters",
+          "is_correct": true,
+          "distractor_tag": "none",
+          "note": "(1200 / 3) * 5 = 400 * 5 = 2,000 meters."
+        },
+        {
+          "id": "C",
+          "text": "1,600 meters",
+          "is_correct": false,
+          "distractor_tag": "arithmetic_slip",
+          "note": "Multiplied 400 by 4 instead of 5."
+        },
+        {
+          "id": "D",
+          "text": "6,000 meters",
+          "is_correct": false,
+          "distractor_tag": "conceptual_gap",
+          "note": "Multiplied 1,200 by 5 without dividing by 3 first."
+        }
+      ]
+    }
+  ]
+}

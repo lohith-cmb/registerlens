@@ -1,0 +1,18 @@
+{
+  "name": "RegisterLens Diagnostic",
+  "short_name": "RegisterLens",
+  "description": "Offline-capable math word-problem register diagnostic for separating syntax load, register mismatch, and conceptual gaps.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F6F2",
+  "theme_color": "#1A4B5C",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

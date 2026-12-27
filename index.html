@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1A4B5C">
+  <meta name="description" content="RegisterLens: Static, offline-capable math word-problem register diagnostic separating syntax load, register mismatch, and math concept gaps.">
+  <title>RegisterLens | Language Register vs. Math Concept Diagnostic</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <button type="button" class="brand-btn" id="btn-go-home" aria-label="Return to RegisterLens Home">
+          <span class="brand-mark" aria-hidden="true">RL</span>
+          <span class="brand-name">RegisterLens</span>
+        </button>
+        <span class="track-tag">ConstructEd 2026 / Understand &amp; Diagnose</span>
+      </div>
+      <nav class="header-actions" aria-label="Utility navigation">
+        <span class="status-chip" id="offline-status-chip" title="Service Worker offline cache status">
+          Zero-Data / Checking cache...
+        </span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-open-how">How It Works</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-open-previewer">Pack Previewer</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-open-evidence">Evidence &amp; Privacy</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- VIEW 1: HOME / PACK PICKER -->
+    <section id="view-home" class="view active" aria-labelledby="home-headline">
+      <div class="intro-block">
+        <h1 id="home-headline" class="headline">Wrong answer, or wrong register?</h1>
+        <p class="lead-copy">
+          RegisterLens takes a missed math word problem and steps down the language load across three stages without revealing the answer. It distinguishes clause-parsing load, formal-vs-spoken register mismatch, and actual arithmetic concept gaps.
+        </p>
+      </div>
+
+      <div class="control-strip">
+        <label class="toggle-control" for="toggle-english-gloss">
+          <input type="checkbox" id="toggle-english-gloss" checked>
+          <span class="toggle-box" aria-hidden="true"></span>
+          <span class="toggle-label">Judge English-Gloss Panel (toggleable during any item)</span>
+        </label>
+        <div class="session-meta">
+          <span class="meta-label">Local Session Aggregates:</span>
+          <span id="home-aggregate-count" class="meta-value">0 items logged on this device</span>
+        </div>
+      </div>
+
+      <div class="section-header-row">
+        <h2 class="section-title">Diagnostic Language Packs</h2>
+        <span class="section-note">Loaded from <code>packs/index.json</code> (cached for offline use)</span>
+      </div>
+
+      <div id="pack-grid" class="pack-grid" aria-live="polite">
+        <p class="muted-text">Loading diagnostic packs...</p>
+      </div>
+
+      <div class="callout-bar">
+        <div>
+          <strong>Have your own regional or classroom items?</strong>
+          <p class="muted-text">Paste or upload a JSON language pack in the Community Pack Previewer to validate and run it immediately in-browser.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-home-to-previewer">Open Pack Previewer</button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: 3-STAGE DIAGNOSTIC RUNNER -->
+    <section id="view-runner" class="view" aria-labelledby="runner-pack-title">
+      <div class="runner-topbar">
+        <div>
+          <button type="button" class="link-btn" id="btn-exit-runner">&larr; All Packs</button>
+          <h2 id="runner-pack-title" class="runner-title"></h2>
+        </div>
+        <div class="runner-controls">
+          <label class="toggle-control compact" for="runner-gloss-toggle">
+            <input type="checkbox" id="runner-gloss-toggle" checked>
+            <span class="toggle-box" aria-hidden="true"></span>
+            <span class="toggle-label">English Gloss</span>
+          </label>
+          <span id="runner-progress-label" class="progress-text">Item 1 of 10</span>
+        </div>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="runner-progress-bar-wrap">
+        <div class="progress-fill" id="runner-progress-fill"></div>
+      </div>
+
+      <div class="tier-strip" aria-label="Register step-down tier">
+        <span class="tier-step" id="tier-step-1">1. Textbook Register</span>
+        <span class="tier-arrow" aria-hidden="true">&rarr;</span>
+        <span class="tier-step" id="tier-step-2">2. Simplified Clauses</span>
+        <span class="tier-arrow" aria-hidden="true">&rarr;</span>
+        <span class="tier-step" id="tier-step-3">3. Spoken Register</span>
+      </div>
+
+      <div id="runner-feedback" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+
+      <article class="prompt-card" id="runner-prompt-card">
+        <div class="prompt-meta-row">
+          <span class="badge badge-stage" id="runner-stage-badge">Stage 1: Textbook Register</span>
+          <span class="concept-tag" id="runner-concept-label"></span>
+        </div>
+
+        <div id="runner-prompt-container" class="prompt-text-container" dir="ltr">
+          <p id="runner-prompt-text" class="prompt-text"></p>
+        </div>
+
+        <details id="runner-gloss-panel" class="gloss-panel">
+          <summary>English Gloss (Judge Reference)</summary>
+          <p id="runner-gloss-text"></p>
+        </details>
+
+        <div id="runner-hint-box" class="hint-box hidden" role="region" aria-label="Procedural hint scaffold">
+          <div class="hint-title">Procedural Hint (No Final Answer Revealed)</div>
+          <p id="runner-hint-text"></p>
+          <p class="hint-subnote">Try one final time using the steps above.</p>
+        </div>
+
+        <div id="runner-options" class="options-grid" role="group" aria-label="Answer choices"></div>
+
+        <div class="runner-footer-actions">
+          <button type="button" class="btn btn-outline-neutral" id="btn-unsure-wording">
+            Not sure what a word means
+          </button>
+          <button type="button" class="btn btn-primary hidden" id="btn-next-item">
+            Continue to Next Item &rarr;
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- VIEW 3: DIAGNOSTIC SUMMARY CARD -->
+    <section id="view-summary" class="view" aria-labelledby="summary-heading">
+      <div class="summary-header">
+        <div>
+          <h2 id="summary-heading" class="section-title">Diagnostic Summary</h2>
+          <p id="summary-subtitle" class="muted-text"></p>
+        </div>
+        <div class="summary-actions">
+          <button type="button" class="btn btn-primary" id="btn-download-csv">Download Anonymous CSV</button>
+          <button type="button" class="btn btn-secondary" id="btn-reset-session">Reset Session</button>
+          <button type="button" class="btn btn-secondary" id="btn-summary-home">Back to Packs</button>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="panel-card">
+          <h3 class="panel-title">Diagnostic Buckets (Current Session)</h3>
+          <div id="summary-bars" class="bucket-bars"></div>
+          <p class="small-note">
+            Note: Orthographic decoding flags (if triggered via distractors) are logged as a secondary signal in CSV exports; text-only multiple choice cannot replace read-aloud decoding checks.
+          </p>
+        </div>
+
+        <div class="panel-card">
+          <h3 class="panel-title">Anonymous Device Aggregate (Optional Teacher Counter)</h3>
+          <p class="small-note">Stored locally in browser <code>localStorage</code> as numeric bucket counts only. No names, student IDs, or timestamps are ever stored.</p>
+          <div id="summary-aggregates" class="aggregate-grid"></div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-clear-aggregates">Clear Local Counters</button>
+        </div>
+      </div>
+
+      <div class="panel-card matrix-card">
+        <div class="matrix-header-row">
+          <h3 class="panel-title">Item-by-Item Resolution Matrix</h3>
+          <div class="matrix-legend">
+            <span><strong class="code-chip chip-h">H</strong> Stage 1 (Mastered)</span>
+            <span><strong class="code-chip chip-s">S</strong> Stage 2 (Syntax Load)</span>
+            <span><strong class="code-chip chip-l">L</strong> Stage 3 (Register Mismatch)</span>
+            <span><strong class="code-chip chip-g">Gap</strong> Concept Gap</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Math Skill</th>
+                <th>Flipped At</th>
+                <th>Bucket</th>
+                <th>Stage 1 Signal</th>
+                <th>Unsure Clicked</th>
+                <th>Hint Retry</th>
+              </tr>
+            </thead>
+            <tbody id="summary-matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: COMMUNITY PACK PREVIEWER -->
+    <section id="view-previewer" class="view" aria-labelledby="previewer-heading">
+      <div class="summary-header">
+        <div>
+          <h2 id="previewer-heading" class="section-title">Community Pack Previewer</h2>
+          <p class="muted-text">Paste or upload a custom JSON pack to validate required keys (<code>pack_id</code>, <code>dir</code>, <code>items</code>, <code>stages</code>, <code>options</code>) and run it immediately in-browser.</p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btn-previewer-home">&larr; Back to Packs</button>
+      </div>
+
+      <div class="roadmap-bar">
+        <strong>Planned community packs:</strong> Kannada, Telugu, Bengali, Hindi, Sinhala, and Haitian Creole.
+      </div>
+
+      <div class="previewer-grid">
+        <div class="panel-card">
+          <div class="panel-header-inline">
+            <h3 class="panel-title">Custom Pack JSON</h3>
+            <div class="inline-btn-group">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-load-template">Load Starter Template</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-template">Copy Template</button>
+            </div>
+          </div>
+
+          <div class="upload-row">
+            <label for="pack-file-input" class="file-label">Upload .json file:</label>
+            <input type="file" id="pack-file-input" accept=".json,application/json">
+          </div>
+
+          <label for="pack-json-textarea" class="sr-only">Paste pack JSON</label>
+          <textarea id="pack-json-textarea" class="code-textarea" rows="16" spellcheck="false" placeholder="Paste your JSON pack here or click 'Load Starter Template'..."></textarea>
+
+          <div class="previewer-actions">
+            <button type="button" class="btn btn-secondary" id="btn-validate-pack">Validate JSON</button>
+            <button type="button" class="btn btn-primary" id="btn-launch-custom-pack" disabled>Launch Diagnostic</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3 class="panel-title">Validation Report</h3>
+          <div id="validation-output" class="validation-output">
+            <p class="muted-text">Click "Validate JSON" or upload a file to inspect schema compliance.</p>
+          </div>
+          <hr class="divider">
+          <h4 class="sub-heading">Required Contract Summary</h4>
+          <ul class="compact-list">
+            <li><code>pack_id</code>: lowercase slug string (e.g., <code>kn-math-demo</code>)</li>
+            <li><code>dir</code>: <code>"ltr"</code> or <code>"rtl"</code></li>
+            <li><code>items</code>: non-empty array of paired problems</li>
+            <li><code>stages</code>: <code>high_register</code>, <code>simplified_syntax</code>, <code>low_register</code></li>
+            <li><code>options</code>: exactly 4 choices, exactly 1 with <code>"is_correct": true</code></li>
+            <li><code>hint_only_scaffold</code>: procedural nudge without the final number</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: HOW IT WORKS -->
+  <div id="modal-how" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="how-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="how-modal-title" class="panel-title">How the 3-Stage Diagnostic Works</h2>
+        <button type="button" class="icon-close" data-close-modal="modal-how" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <ol class="how-list">
+          <li><strong>Stage 1 (Textbook Register):</strong> Learner sees the standard formal problem. A correct answer logs <em>Mastered</em> and advances immediately.</li>
+          <li><strong>Stage 2 (Simplified Clauses):</strong> If missed or marked "Not sure what a word means", the app keeps the same formal vocabulary but breaks nested clauses into short sentences without showing red errors. Solving here flags <em>Syntax Load</em>.</li>
+          <li><strong>Stage 3 (Spoken Register):</strong> If still missed, the item shifts to everyday spoken phrasing. Solving here flags <em>Register Mismatch</em> (math concept understood once vocabulary barrier is lifted).</li>
+          <li><strong>Hint-Only Scaffold:</strong> If Stage 3 is missed, the item logs <em>Conceptual Gap</em> and shows a procedural nudge without revealing the answer, allowing one retry to measure hint recovery.</li>
+        </ol>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close-modal="modal-how">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 5: EVIDENCE, PRIVACY & LIMITS DRAWER -->
+  <div id="drawer-evidence" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <aside class="drawer-panel">
+      <div class="drawer-header">
+        <h2 id="drawer-title" class="panel-title">Evidence, Privacy &amp; Limits</h2>
+        <button type="button" class="icon-close" id="btn-close-evidence" aria-label="Close drawer">&times;</button>
+      </div>
+
+      <div class="drawer-tabs" role="tablist">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-citations">Citations</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-privacy">Privacy &amp; Limits</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-ai">AI Disclosure</button>
+      </div>
+
+      <div class="drawer-body">
+        <div id="tab-citations" class="tab-panel active" role="tabpanel">
+          <ul class="citation-list">
+            <li><strong>ASER 2024 (Tamil Nadu):</strong> Documents persistent foundational reading and arithmetic gaps across upper-primary cohorts in government and rural schools, highlighting the need to separate comprehension bottlenecks from arithmetic skill.</li>
+            <li><strong>Subramanian &amp; Arulmani (July 2026):</strong> Examines Tamil diglossia (Centamil vs. Koduntamil) in classroom instruction and assessment tasks, showing how textbook registers can mask underlying quantitative reasoning.</li>
+            <li><strong>Bastani et al. (PNAS, June 25, 2025):</strong> Found that unguarded GPT-4 boosted practice performance (+48%) but reduced unassisted exam scores (-17%), whereas a hint-guarded tutor improved practice (+127%) without harming unassisted exam performance. RegisterLens adopts this safeguard by never revealing final answers during re-probing.</li>
+            <li><strong>Terry et al. (2022) via Rhodes et al. (Educational Assessment, July 2024):</strong> Grounds the English demo pack's contrast between dense formal syntax and AAE-consistent phrasing (such as 3rd-person singular verbal -s variation) in assessment fairness research.</li>
+            <li><strong>Saiegh-Haddad &amp; Spolsky (2014):</strong> Establishes lexical distance in Arabic diglossia (roughly 40% spoken-unique words vs. ~20% overlapping in 5-year-olds' lexicon; 21.2% identical forms), motivating the Arabic RTL demonstration pack.</li>
+            <li><strong>UDISE+ 2025-26:</strong> Contextualizes school infrastructure and device realities across Indian classrooms, motivating an offline-first static web app that runs fast on low-end phones.</li>
+            <li><strong>India DPDP Act / Rules 2025:</strong> Child-data safeguards (enforced May 13, 2027, up to Rs. 200 crore penalty ceiling for Section 9 violations) directly shape RegisterLens's zero-PII architecture.</li>
+          </ul>
+        </div>
+
+        <div id="tab-privacy" class="tab-panel" role="tabpanel">
+          <h3 class="sub-heading">Zero Personal Data Architecture</h3>
+          <p>RegisterLens runs completely in your browser with no backend server, no database, no login, no cookies, no analytics trackers, and no paid LLM API calls. CSV exports use a random 4-character hex session code generated in memory (<code>S-XXXX</code>) and date-only timestamps (<code>YYYY-MM-DD</code>).</p>
+
+          <h3 class="sub-heading">Scope &amp; Clinical Disclaimer</h3>
+          <p>RegisterLens is an instructional diagnostic research prototype. It is <strong>not</strong> a clinical evaluation, psychometric norm-referenced exam, or Specific Learning Disability (SLD) screening tool. Results should inform classroom scaffolding and teacher follow-up rather than formal placement decisions.</p>
+
+          <h3 class="sub-heading">Orthographic Decoding Caveat</h3>
+          <p>Distractor tags capture secondary signals such as possible orthographic slips, but silent text-only multiple choice cannot replace brief read-aloud checks when diagnosing decoding difficulty.</p>
+        </div>
+
+        <div id="tab-ai" class="tab-panel" role="tabpanel">
+          <h3 class="sub-heading">ConstructEd 2026 AI-Assistance Disclosure</h3>
+          <p>In alignment with ConstructEd 2026 guidelines (which permit AI tools and encourage transparent disclosure without affecting scoring), generative AI assistance was used during prototyping to draft starter HTML/CSS/JS scaffolding, structure JSON pack schemas, and draft initial English/Arabic demonstration items.</p>
+          <p>All arithmetic answers, distractors, Tamil Centamil/Koduntamil register pairings, state-machine rules, and privacy boundaries were reviewed and verified for mathematical and pedagogical accuracy. Packs labeled <code>Draft: needs native review</code> explicitly flag items awaiting review by native-speaking educators and dialect linguists before classroom deployment.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

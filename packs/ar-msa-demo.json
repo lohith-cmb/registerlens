@@ -1,0 +1,138 @@
+{
+  "pack_id": "ar-msa-demo",
+  "title": "Arabic MSA vs. Spoken Dialect RTL Demo",
+  "language_pair": "Modern Standard Arabic (MSA) -> Spoken Arabic",
+  "dir": "rtl",
+  "lang": "ar",
+  "review_status": "draft_needs_review",
+  "status_label": "Draft: needs native review",
+  "notes": "RTL demonstration pack contrasting formal MSA wording against simplified MSA and everyday spoken dialectal phrasing (citing Saiegh-Haddad & Spolsky, 2014 on lexical distance between MSA and spoken Arabic).",
+  "items": [
+    {
+      "item_id": "ar_01",
+      "concept": "two_step_subtract_then_divide",
+      "concept_label": "Two-step subtraction then equal division",
+      "stages": {
+        "high_register": "إذا اقتُنيت 35 كراسةً وخُصصت 7 منها للمعلمين ثم وُزّع المتبقي بالتساوي على 4 صفوف، فكم كراسةً ينال كل صف؟",
+        "simplified_syntax": "اشترت المدرسة 35 كراسة. أعطت 7 كراسات للمعلمين. وزّعت الكراسات الباقية بالتساوي على 4 صفوف. كم كراسة يأخذ كل صف؟",
+        "low_register": "اشتروا 35 دفتر. شالوا 7 دفاتر للأساتذة. واللي ضلّ قسّموه بالتساوي على 4 صفوف. كل صف كم دفتر بياخد؟"
+      },
+      "english_gloss": "35 notebooks were bought. 7 were set aside for teachers, and the rest were shared equally among 4 classes. How many notebooks does each class get?",
+      "hint_only_scaffold": "Step 1: Subtract the 7 notebooks given to teachers from 35. Step 2: Divide the remaining number equally by 4 classes.",
+      "options": [
+        {
+          "id": "A",
+          "text": "7",
+          "is_correct": true,
+          "distractor_tag": "none",
+          "note": "(35 - 7) / 4 = 28 / 4 = 7."
+        },
+        {
+          "id": "B",
+          "text": "28",
+          "is_correct": false,
+          "distractor_tag": "syntax_load",
+          "note": "Stopped after 35 - 7 = 28 without dividing by 4."
+        },
+        {
+          "id": "C",
+          "text": "8",
+          "is_correct": false,
+          "distractor_tag": "arithmetic_slip",
+          "note": "Division slip on 28 / 4."
+        },
+        {
+          "id": "D",
+          "text": "10",
+          "is_correct": false,
+          "distractor_tag": "register_mismatch",
+          "note": "Added 35 + 7 = 42 and approximated division by 4."
+        }
+      ]
+    },
+    {
+      "item_id": "ar_02",
+      "concept": "unit_rate_scaling",
+      "concept_label": "Unit rate (cost of 5 items from price of 3)",
+      "stages": {
+        "high_register": "بافتراض أن ثمن 3 أقلام متماثلة يبلغ 18 ديناراً، فما المبلغ الإجمالي اللازم لاقتناء 5 أقلام من الصنف ذاته؟",
+        "simplified_syntax": "ثمن 3 أقلام متشابهة هو 18 ديناراً. نريد شراء 5 أقلام من نفس النوع. كم ديناراً ندفع ثمن الأقلام الخمسة؟",
+        "low_register": "حق 3 أقلام 18 دينار، وكلهم نفس السعر. لو بدنا نشتري 5 أقلام زيهم، قديش بندفع؟"
+      },
+      "english_gloss": "3 identical pens cost 18 dinars. How much do 5 pens of the same kind cost?",
+      "hint_only_scaffold": "First divide 18 by 3 to find the price of 1 pen. Then multiply that price by 5.",
+      "options": [
+        {
+          "id": "A",
+          "text": "6 دنانير",
+          "is_correct": false,
+          "distractor_tag": "syntax_load",
+          "note": "Found the unit price (18 / 3 = 6) and stopped."
+        },
+        {
+          "id": "B",
+          "text": "30 ديناراً",
+          "is_correct": true,
+          "distractor_tag": "none",
+          "note": "(18 / 3) * 5 = 6 * 5 = 30."
+        },
+        {
+          "id": "C",
+          "text": "24 ديناراً",
+          "is_correct": false,
+          "distractor_tag": "arithmetic_slip",
+          "note": "Multiplied 6 by 4 instead of 5."
+        },
+        {
+          "id": "D",
+          "text": "20 ديناراً",
+          "is_correct": false,
+          "distractor_tag": "conceptual_gap",
+          "note": "Additive error: added 2 dinars for 2 extra pens (18 + 2)."
+        }
+      ]
+    },
+    {
+      "item_id": "ar_03",
+      "concept": "division_remainder_interpretation",
+      "concept_label": "Division with remainder interpretation",
+      "stages": {
+        "high_register": "لدى مزارع 29 تفاحةً يعتزم تعبئتها في صناديق يتسع كل منها لـ 6 تفاحات؛ فكم تفاحةً تتبقى خارج الصناديق الممتلئة بالكامل؟",
+        "simplified_syntax": "عند مزارع 29 تفاحة. يضع 6 تفاحات في كل صندوق. بعد ملء الصناديق بالكامل، كم تفاحة تبقى بدون صندوق؟",
+        "low_register": "عند الفلاح 29 تفاحة. بدو يحط كل 6 تفاحات بصندوق. بعد ما يعبي الصناديق على الآخر، كم تفاحة بتضل زيادة برّا؟"
+      },
+      "english_gloss": "A farmer has 29 apples and packs 6 apples per box. After filling complete boxes, how many apples are left over?",
+      "hint_only_scaffold": "Find the largest multiple of 6 that fits inside 29 (6, 12, 18, 24). Subtract that from 29 to find the leftover apples.",
+      "options": [
+        {
+          "id": "A",
+          "text": "4",
+          "is_correct": false,
+          "distractor_tag": "register_mismatch",
+          "note": "Reported full boxes (quotient 4) instead of leftover apples."
+        },
+        {
+          "id": "B",
+          "text": "5",
+          "is_correct": true,
+          "distractor_tag": "none",
+          "note": "29 = 6 * 4 + 5, so 5 apples remain."
+        },
+        {
+          "id": "C",
+          "text": "3",
+          "is_correct": false,
+          "distractor_tag": "arithmetic_slip",
+          "note": "Subtraction slip on 29 - 24."
+        },
+        {
+          "id": "D",
+          "text": "6",
+          "is_correct": false,
+          "distractor_tag": "conceptual_gap",
+          "note": "Reported the box size instead of the remainder."
+        }
+      ]
+    }
+  ]
+}

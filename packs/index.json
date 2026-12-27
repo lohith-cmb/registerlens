@@ -1,0 +1,41 @@
+{
+  "version": "1.0.0",
+  "packs": [
+    {
+      "pack_id": "ta-math-g5-8",
+      "title": "Tamil Grade 5-8 Arithmetic Word Problems",
+      "language_pair": "Centamil (Formal Textbook) -> Koduntamil (Spoken)",
+      "script": "Tamil",
+      "dir": "ltr",
+      "item_count": 10,
+      "review_status": "pilot_ready",
+      "status_label": "Pilot-Ready",
+      "file": "packs/ta-math-g5-8.json",
+      "summary": "10 paired arithmetic problems covering two-step sharing, fractions, unit rate, remainders, perimeter, ratios, percentage discounts, elapsed time, comparisons, and averages."
+    },
+    {
+      "pack_id": "en-aae-demo",
+      "title": "English Formal vs. AAE-Consistent Math Demo",
+      "language_pair": "Formal Academic English -> AAE-Consistent Register",
+      "script": "Latin",
+      "dir": "ltr",
+      "item_count": 3,
+      "review_status": "draft_needs_review",
+      "status_label": "Draft: needs native review",
+      "file": "packs/en-aae-demo.json",
+      "summary": "Judge demo illustrating syntactic nesting and morphosyntactic register shifts without translation, grounded in Terry et al. (2022) via Rhodes et al. (2024)."
+    },
+    {
+      "pack_id": "ar-msa-demo",
+      "title": "Arabic MSA vs. Spoken Dialect RTL Demo",
+      "language_pair": "Modern Standard Arabic (MSA) -> Spoken Arabic",
+      "script": "Arabic",
+      "dir": "rtl",
+      "item_count": 3,
+      "review_status": "draft_needs_review",
+      "status_label": "Draft: needs native review",
+      "file": "packs/ar-msa-demo.json",
+      "summary": "Right-to-left diglossia demonstration contrasting MSA textbook phrasing with simplified MSA and everyday spoken lexical items (Saiegh-Haddad & Spolsky, 2014)."
+    }
+  ]
+}
